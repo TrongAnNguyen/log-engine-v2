@@ -1,0 +1,12 @@
+{
+  "prisma.pinToPrisma6": true,
+  "nextjs.files.alias": "@",
+  "nextjs.files.extension": "tsx",
+  "nextjs.files.showType": true,
+  "nextjs.files.include": ["js", "jsx", "ts", "tsx"],
+  "nextjs.files.exclude": ["**/node_modules/**", "**/dist/**", "**/.*/**"],
+  "nextjs.files.watch": ["components", "pages", "api"],
+  "nextjs.files.showPath": true,
+  "nextjs.server.turbopack": true
+  // "nextjs.server.experimentalHttps": true
+}
