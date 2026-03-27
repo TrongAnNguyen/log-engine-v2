@@ -1,5 +1,4 @@
 {
-  "prisma.pinToPrisma6": true,
   "nextjs.files.alias": "@",
   "nextjs.files.extension": "tsx",
   "nextjs.files.showType": true,
