@@ -1,7 +1,7 @@
 import { env } from "@/env";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaNeon } from "@prisma/adapter-neon";
-import { PrismaClient } from "../../generated/prisma";
+import { PrismaClient } from "../../generated/prisma/client";
 import { isDev } from "@/constants";
 
 const adapter = isDev
