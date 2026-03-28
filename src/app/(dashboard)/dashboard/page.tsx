@@ -12,7 +12,7 @@ export default async function DashboardPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           <CreateProjectDialog />
           
-          {projects.map((project) => (
+          {projects.map((project: { id: string; name: string }) => (
             <div 
               key={project.id} 
               className="flex flex-col justify-between min-h-[160px] rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] hover:bg-[#18181B] transition-colors cursor-pointer hover:-translate-y-[1px] shadow-sm p-4"
