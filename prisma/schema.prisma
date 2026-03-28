@@ -14,6 +14,11 @@ datasource db {
   provider = "postgresql"
 }
 
+enum UserTier {
+  FREE
+  PRO
+}
+
 model Post {
   id        String   @id @default(cuid())
   name      String
@@ -37,6 +42,8 @@ model User {
   sessions      Session[]
   accounts      Account[]
   posts         Post[]
+  tier          UserTier  @default(FREE)
+  projects      Project[]
 
   @@unique([email])
   @@map("user")
@@ -85,4 +92,45 @@ model Verification {
   updatedAt  DateTime @default(now()) @updatedAt
 
   @@map("verification")
+}
+
+model Project {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  apiKeys ApiKey[]
+  logs    Log[]
+
+  @@index([userId])
+}
+
+model ApiKey {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  createdAt DateTime @default(now())
+
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+}
+
+model Log {
+  id        String   @id @default(cuid())
+  level     String // info, warn, error
+  env       String // production, local
+  message   String
+  payload   Json // JSONB
+  createdAt DateTime @default(now())
+
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@index([createdAt])
 }
