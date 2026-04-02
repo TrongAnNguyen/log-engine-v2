@@ -1,8 +1,8 @@
 import { env } from "@/env";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaNeon } from "@prisma/adapter-neon";
-import { PrismaClient } from "../../generated/prisma";
 import { isDev } from "@/constants";
+import { PrismaClient } from "../../generated/prisma/client";
 
 const adapter = isDev
   ? new PrismaPg({ connectionString: env.DATABASE_URL })
